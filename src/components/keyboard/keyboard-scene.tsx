@@ -33,9 +33,14 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
-  const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill, icon: skill.keyboardIcon ?? skill.icon,
-  }))), []);
+  const scene = useMemo(() => {
+    const skillList = Object.values(SKILLS).map((skill) => ({
+      ...skill,
+      icon: skill.keyboardIcon ?? skill.icon,
+    }));
+    const columns = skillList.length <= 9 ? 3 : skillList.length <= 12 ? 4 : 6;
+    return createKeyboardScene(skillList, columns);
+  }, []);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({

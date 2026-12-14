@@ -53,7 +53,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
         <Link href="/" className="flex items-center justify-center">
-          <Button variant={"link"} className="text-md">
+          <Button variant={"link"} className="px-1 sm:px-4 text-sm sm:text-base">
             {config.author}
           </Button>
         </Link>
